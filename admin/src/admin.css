@@ -1,0 +1,23 @@
+/*
+ * Fixes at the WordPress/Mantine boundary, scoped to the SPA root (the
+ * container gets .cmr-admin at mount).
+ *
+ * The doubled checkbox mark: wp-admin's forms.css paints its own check into
+ * EVERY checked checkbox/radio via ::before (a data-URI dashicon), on top of
+ * the SVG Mantine already draws — two ticks per box. Kill the WP one inside
+ * the SPA only.
+ */
+.cmr-admin input[type='checkbox']::before,
+.cmr-admin input[type='radio']::before {
+  content: none !important;
+}
+
+/* wp-admin also forces its own size/border on bare checkbox inputs; let
+   Mantine's component styles win inside the SPA. */
+.cmr-admin .mantine-Checkbox-input,
+.cmr-admin .mantine-Radio-radio {
+  width: var(--checkbox-size, 20px);
+  height: var(--checkbox-size, 20px);
+  margin: 0;
+  box-shadow: none;
+}

@@ -1,0 +1,29 @@
+{
+  "name": "calendarista-marina-lite",
+  "version": "1.1.1",
+  "private": true,
+  "type": "module",
+  "description": "Build tooling for the Calendarista Marina Lite admin screens and marina map. Not needed to run the plugin.",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && vite build && vite build --config vite.frontend.config.js"
+  },
+  "dependencies": {
+    "@mantine/charts": "^9.5.2",
+    "@mantine/core": "^9.2.0",
+    "@mantine/hooks": "^9.2.0",
+    "@tabler/icons-react": "^3.46.0",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "recharts": "^3.10.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}
